@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Order{% endblock %}
+
+{% block content %}
+
+<h1>Edit Order</h1>
+
+<form method="POST" action="/edit_order/{{ order.order_id }}">
+
+    <label>Customer</label>
+    <select name="customer_id" required>
+        {% for customer in customers %}
+        <option value="{{ customer.customer_id }}"
+            {% if customer.customer_id == order.customer_id %}
+                selected
+            {% endif %}>
+            {{ customer.customer_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Order Date</label>
+    <input type="date" name="order_date"
+           value="{{ order.order_date }}" required>
+
+    <label>Order Status</label>
+    <select name="order_status" required>
+        <option value="Pending"
+            {% if order.order_status == "Pending" %}selected{% endif %}>
+            Pending
+        </option>
+
+        <option value="Shipped"
+            {% if order.order_status == "Shipped" %}selected{% endif %}>
+            Shipped
+        </option>
+
+        <option value="Delivered"
+            {% if order.order_status == "Delivered" %}selected{% endif %}>
+            Delivered
+        </option>
+    </select>
+
+    <button type="submit">Update Order</button>
+
+    <a href="/orders">Cancel</a>
+
+</form>
+
+<style>
+form {
+    max-width: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+
+{% endblock %}

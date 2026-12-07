@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}E-Commerce Analytics{% endblock %}</title>
+
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #17243d;
+            color: white;
+            padding: 25px 15px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 21px;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        .sidebar p {
+            color: #9caec8;
+            font-size: 12px;
+            margin: 20px 12px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dce5f2;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #304766;
+            color: #ffbd59;
+            transform: translateX(5px);
+        }
+        .sidebar a.active {
+    background: #2563eb;
+    color: white;
+    border-left: 4px solid #ffbd59;
+}
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        
+.top-header {
+    background: white;
+    color: #17243d;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.header-left h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.header-left p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+}
+
+.admin-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+
+        .container {
+            padding: 30px;
+        }
+
+        @media (max-width: 500px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .sidebar p {
+                display: none;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+                margin: 4px;
+                font-size: 13px;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <h2>📊 E-COMMERCE<br>ANALYTICS</h2>
+
+        <p>Main Menu</p>
+        <a href="/logout" style="
+    display:block;
+    color:white;
+    background:#dc2626;
+    padding:10px;
+    text-decoration:none;
+    border-radius:6px;
+    margin-bottom:15px;
+    text-align:center;
+">
+    🚪 Logout
+</a>
+
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">🏠 Home</a>
+
+<a href="/customers" class="{% if request.path == '/customers' %}active{% endif %}">👥 Customers</a>
+
+<a href="/products" class="{% if request.path == '/products' %}active{% endif %}">📦 Products</a>
+
+<a href="/orders" class="{% if request.path == '/orders' %}active{% endif %}">🛒 Orders</a>
+
+<a href="/sales" class="{% if request.path == '/sales' %}active{% endif %}">💰 Sales</a>
+
+<a href="/reports" class="{% if request.path == '/reports' %}active{% endif %}">📈 Reports</a>
+
+    </aside>
+
+    <div class="main-content">
+
+<header class="top-header">
+
+    <div class="header-left">
+        <h2>📊 E-Commerce Analytics</h2>
+        <p>Business Intelligence & Performance Dashboard</p>
+    </div>
+
+    <div class="header-right">
+        <span>Welcome, Admin 👋</span>
+        <span class="admin-badge">ADMIN</span>
+    </div>
+
+</header>
+
+
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
+
+</div>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+
+{% extends "base.html" %}
+
+{% block title %}E-Commerce Analytics - Home{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Professional Hero Section */
+.hero {
+    text-align: center;
+    padding: 85px 25px;
+    background: linear-gradient(135deg, #17243d, #294fba, #426fe6);
+    border-radius: 16px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(23, 36, 61, 0.18);
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: white;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #e0eaff;
+    margin-bottom: 30px;
+}
+
+.hero button {
+    background: #ffbd59;
+    color: #17243d;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.hero button:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+    
+/* Professional Summary Cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin: 35px 0;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #e5eaf2;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.stat-card:nth-child(1) {
+    border-top: 4px solid #2563eb;
+}
+
+.stat-card:nth-child(2) {
+    border-top: 4px solid #10b981;
+}
+
+.stat-card:nth-child(3) {
+    border-top: 4px solid #f59e0b;
+}
+
+.stat-card:nth-child(4) {
+    border-top: 4px solid #8b5cf6;
+}
+
+.stat-card:nth-child(5) {
+    border-top: 4px solid #ec4899;
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    border-radius: 12px;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #17243d;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+    /* Professional Feature Cards */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    padding: 40px 0;
+}
+
+.card {
+    background: white;
+    padding: 32px 25px;
+    width: 100%;
+    text-align: center;
+    border-radius: 14px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    border-color: #426fe6;
+}
+
+.card h3 {
+    color: #2563eb;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+    /* Professional Footer */
+footer {
+    text-align: center;
+    background: linear-gradient(135deg, #17243d, #294fba);
+    color: white;
+    padding: 28px 20px;
+    margin-top: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+footer p {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #e0eaff;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>E-Commerce Data Analytics</h1>
+
+    <p>
+        Analyze Sales, Customers, Products, and Business Growth.
+    </p>
+
+    <a href="/sales">
+        <button>Explore Dashboard</button>
+    </a>
+</section>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <h3>Total Customers</h3>
+        <h2>{{ total_customers }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <h3>Total Products</h3>
+        <h2>{{ total_products }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🛒</div>
+        <h3>Total Orders</h3>
+        <h2>{{ total_orders }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <h3>Total Revenue</h3>
+        <h2>₹{{ "%.2f"|format(total_revenue) }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <h3>Total Profit</h3>
+        <h2>₹{{ "%.2f"|format(total_profit) }}</h2>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="card">
+        <h3>Sales Analysis</h3>
+        <p>Analyze total sales and revenue.</p>
+    </div>
+
+    <div class="card">
+        <h3>Customer Analysis</h3>
+        <p>Understand customer behaviour.</p>
+    </div>
+
+    <div class="card">
+        <h3>Product Analysis</h3>
+        <p>Identify best selling products.</p>
+    </div>
+
+    <div class="card">
+        <h3>Profit Analysis</h3>
+        <p>Track business profitability.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 E-Commerce Data Analysis</p>
+</footer>
+
+{% endblock %}

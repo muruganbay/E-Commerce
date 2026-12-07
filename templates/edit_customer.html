@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Customer{% endblock %}
+
+{% block content %}
+
+<h1>Edit Customer</h1>
+
+<form method="POST">
+
+    <label>Customer Name</label>
+    <input type="text" name="customer_name"
+           value="{{ customer.customer_name }}" required>
+
+    <label>Email</label>
+    <input type="email" name="email"
+           value="{{ customer.email }}" required>
+
+    <label>City</label>
+    <input type="text" name="city"
+           value="{{ customer.city }}" required>
+
+    <button type="submit">Update Customer</button>
+
+    <a href="/customers">Cancel</a>
+
+</form>
+
+<style>
+form {
+    max-width: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error{% endblock %}
+
+{% block content %}
+
+<div style="text-align:center; padding:80px 20px;">
+
+    <h1 style="font-size:100px; color:#dc2626;">
+        500
+    </h1>
+
+    <h2>Internal Server Error</h2>
+
+    <p style="color:#64748b;">
+        Something went wrong. Please try again later.
+    </p>
+
+    <a href="/" style="
+        display:inline-block;
+        background:#17243d;
+        color:white;
+        padding:12px 25px;
+        text-decoration:none;
+        border-radius:6px;
+        margin-top:20px;
+    ">
+        Go to Home
+    </a>
+
+</div>
+
+{% endblock %}
